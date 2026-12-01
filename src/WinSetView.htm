@@ -19,7 +19,7 @@ WinSetView.htm (GUI tool to select desired views)
 >
 
 <script language="JScript">
-var Version = "3.2.1";
+var Version = "3.2.2";
 var ForReading = 1;
 var ForWriting = 2;
 var Unicode = -1;
@@ -1962,7 +1962,7 @@ function SortBy4Click() {
 function CBMClick(id) {
   if (document.getElementById("M~" + id).checked) {
     if (!document.getElementById("P~" + id).checked) {
-      if (CheckCount == 21) {
+      if (CheckCount == 999) {
         document.getElementById("M~" + id).checked = false;
         Modal(Warning, ArrLang[83], window.event.clientY - parseInt(Scale * 40));
         return;
@@ -1981,7 +1981,7 @@ function CBMClick(id) {
 
 function CBPClick(id) {
   if (document.getElementById("P~" + id).checked) {
-    if (CheckCount == 21) {
+    if (CheckCount == 999) {
       document.getElementById("P~" + id).checked = false;
       Modal(Warning, ArrLang[83], window.event.clientY - parseInt(Scale * 40));
       return;

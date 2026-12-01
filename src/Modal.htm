@@ -5,9 +5,11 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <script language="JScript">
 var RetVal, ReturnArray;
-var WidthIcon, PixInputIcon, NameWarnIcon, optIcon, DetailsIcon, RightClickIcon, SubmitIcon, dialogKey;
+var WidthIcon, PixInputIcon, NameWarnIcon, DialogSettingsIcon, DetailsIcon, RightClickIcon, SubmitIcon, dialogKey;
 var Item2Move = "";
 param = window.external.argument;
+var ScrollTimer = null;
+var LastMouseY = 0;
 
 aArgs = param.param1.split(";");
 param.param1 = "";
@@ -36,7 +38,7 @@ try {BaseScale = oWSH.RegRead("HKCU\\Control Panel\\Desktop\\WindowMetrics\\Appl
 WidthIcon = "⟷";
 PixInputIcon = "⟷.";
 NameWarnIcon = "⚠";
-optIcon = "⚙";
+DialogSettingsIcon = "📁";
 DetailsIcon = "⋮⋮⋮";
 RightClickIcon = "⋮";
 
@@ -44,7 +46,7 @@ if (CurBld < 10000) {
   WidthIcon = "←→";
   PixInputIcon = "←→.";
   NameWarnIcon = "!";
-  optIcon = "☼";
+  DialogSettingsIcon = "☼";
   DetailsIcon = "⋮⋮";
 }
 
@@ -120,7 +122,7 @@ window.onload = function () {
       InputPix.value = aArgs[9];
       InputPix.select();
       break;
-    case optIcon:
+    case DialogSettingsIcon:
       DialogViewDiv.style.display = "inline";
       fl1.innerHTML = aArgs[8];
       fl2.innerHTML = aArgs[9];
@@ -144,7 +146,7 @@ window.onload = function () {
       }
       break;
     default:
-      ArrangeDiv.style.display = "inline";
+      ArrangeDiv.style.display = "block";
       InputArray = aArgs[8].split("|");
       ReturnArray = new Array(InputArray.length);
       html = "";
@@ -165,11 +167,36 @@ window.onload = function () {
     }
   }
 
-  y = document.body.scrollHeight;
-  window.moveTo(aArgs[6], aArgs[7]);
-  window.resizeTo(aArgs[5], y + (56 * BaseScale));
+  var maxWinH = screen.availHeight - Math.round(20 * BaseScale);
+  var offsetH = Math.round(56 * BaseScale);
 
-  if (dialogKey == optIcon) {
+  var winW = parseInt(aArgs[5], 10);
+
+  if (ArrangeDiv.style.display == "block") {
+    var nonListH = document.body.scrollHeight - list.offsetHeight;
+    var maxListH = maxWinH - offsetH - nonListH;
+    if (maxListH < 100) maxListH = 100;
+    if (list.scrollHeight > maxListH) {
+      list.style.height = maxListH + "px";
+      list.style.overflowY = "auto";
+      winW += Math.round(18 * BaseScale);
+      list.style.overflowX = "hidden";
+    }
+  }
+
+  var winH = document.body.scrollHeight + offsetH;
+  if (winH > maxWinH) winH = maxWinH;
+
+  var winX = parseInt(aArgs[6], 10);
+  var winY = parseInt(aArgs[7], 10);
+  if (winY + winH > screen.availHeight) {
+    winY = Math.max(0, screen.availHeight - winH);
+  }
+
+  window.moveTo(winX, winY);
+  window.resizeTo(winW, winH);
+
+  if (dialogKey == DialogSettingsIcon) {
     fc1.checked = false;
     fc2.checked = true;
     if (aArgs[11] == "1") fc1.checked = true;
@@ -188,15 +215,12 @@ function fc1Clicked() {
   }
 }
 
-function sub1Clicked() {
-  if (!sub1.checked) {
-    sub2.checked = true;
+function subClicked() {
+  if (!sub1.checked && !sub2.checked) {
+    SubmitOK.disabled = true;
   }
-}
-
-function sub2Clicked() {
-  if (!sub2.checked) {
-    sub1.checked = true;
+  else {
+    SubmitOK.disabled = false;
   }
 }
 
@@ -242,6 +266,16 @@ function DoneSubmit() {
 
 document.onmouseup = function () {
   Item2Move = "";
+  if (ScrollTimer !== null) {
+    clearInterval(ScrollTimer);
+    ScrollTimer = null;
+  }
+}
+
+document.onmousemove = function () {
+  if (Item2Move !== "") {
+    LastMouseY = window.event.clientY;
+  }
 }
 
 document.onkeydown = function () {
@@ -262,7 +296,7 @@ document.onkeydown = function () {
       case PixInputIcon:
         DonePix();
         break;
-      case optIcon:
+      case DialogSettingsIcon:
         DoneFD();
         break;
       case SubmitIcon:
@@ -277,15 +311,51 @@ document.onkeydown = function () {
 
 function DragMoveStart(i) {
   Item2Move = i;
+  LastMouseY = window.event.clientY;
+  if (ScrollTimer === null && list.scrollHeight > list.clientHeight) {
+    ScrollTimer = setInterval(AutoScrollTick, 35);
+  }
+}
+
+function AutoScrollTick() {
+  if (Item2Move === "") return;
+
+  var rect = list.getBoundingClientRect();
+  var edgeZone = 28; // px from top/bottom edge of #list to trigger continuous scroll
+  var step = 0;
+
+  if (LastMouseY < rect.top + edgeZone) {
+    step = -Math.max(4, Math.round((rect.top + edgeZone - LastMouseY) / 2));
+  } else if (LastMouseY > rect.bottom - edgeZone) {
+    step = Math.max(4, Math.round((LastMouseY - (rect.bottom - edgeZone)) / 2));
+  }
+
+  if (step !== 0) {
+    var oldScroll = list.scrollTop;
+    list.scrollTop += step;
+    if (list.scrollTop !== oldScroll) {
+      // Find the row now under the stationary cursor and swap into it
+      var probeY = Math.min(Math.max(LastMouseY, rect.top + 2), rect.bottom - 2);
+      var probeX = Math.round((rect.left + rect.right) / 2);
+      var target = document.elementFromPoint(probeX, probeY);
+      while (target && target !== list && target.parentNode !== list) {
+        target = target.parentNode;
+      }
+      if (target && target.parentNode === list && target.id !== "") {
+        DragMoveSwap(parseInt(target.id, 10));
+      }
+    }
+  }
 }
 
 function DragMoveSwap(i) {
   if (Item2Move === "") return;
   if (Item2Move == i) return;
 
-  var a = document.getElementById(i).innerHTML;
+  var el = document.getElementById(i);
+  var a = el.innerHTML;
   var b = document.getElementById(Item2Move).innerHTML;
-  document.getElementById(i).innerHTML = b;
+  el.innerHTML = b;
   document.getElementById(Item2Move).innerHTML = a;
 
   a = ReturnArray[i];
@@ -295,10 +365,12 @@ function DragMoveSwap(i) {
 
   Item2Move = i;
 }
+
 </script>
 
 <style>
 body {background-color:#B8D8E9; font-family:Segoe UI; font-size:11pt; margin-top:3pt; margin-left:3pt; margin-right:3pt; text-align:center}
+#list {padding-top:1px}
 .mv {margin-top:-1px; border:1px solid black; padding:2pt; background-color:White; cursor:ns-resize}
 .mv:hover {background-color:Cyan}
 .mvdark {margin-top:-1px; border:1px solid black; padding:2pt; background-color:DimGrey; cursor:ns-resize}
@@ -351,10 +423,10 @@ body {background-color:#B8D8E9; font-family:Segoe UI; font-size:11pt; margin-top
 <div id=SubmitDiv class=NoShow>
   <div id=SubDiv class=Left>
     <div id=subItem1>
-      <br><input type=checkbox id=sub1 onclick=sub1Clicked()><label for=sub1 id=sl1></label><br>
+      <br><input type=checkbox id=sub1 onclick=subClicked()><label for=sub1 id=sl1></label><br>
     </div>
-    <br><input type=checkbox id=sub2 onclick=sub2Clicked()><label for=sub2 id=sl2></label><br><br>
-    <input type=button class=OK onclick=DoneSubmit()>
+    <br><input type=checkbox id=sub2 onclick=subClicked()><label for=sub2 id=sl2></label><br><br>
+    <input id=SubmitOK type=button class=OK onclick=DoneSubmit()>
   </div>
 </div>
 
