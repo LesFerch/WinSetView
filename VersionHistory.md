@@ -1,3 +1,7 @@
+## 3.02.2
+
+Enhancement: Column heading selection limit changed from 21 to unlimited.
+
 ## 3.02.1
 
 Fix: The `Classic context menu in Windows 11` option now works with the new customizable Windows 11 context menu.
