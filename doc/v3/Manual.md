@@ -14,7 +14,7 @@ Compatible with Windows 7, 8, 10, and 11.  Click [here](./System-Requirements.md
 
 Les Ferch, lesferch@gmail.com, 2021 - 2026
 
-[Version 3.2.1](./VersionHistory.md)
+[Version 3.2.2](./VersionHistory.md)
 
 ## Summary
 
@@ -303,7 +303,7 @@ When this option is checked, path and folder name column headings in Details vie
 
 Tip: Select your preferred search result path column first and then select other headings, such as Date modified and Size. That way, when you do a search, the path of all matches will be visible without having to make the window larger.
 
-Note: The path column will not appear (by default) when you search the Downloads folder because the Downloads folder type does not have an associated search results folder type. However, Explorer does create a Downloads Search Results view on the fly which remembers your settings for that view. Therefore (starting with WinSetView 3.2.1) whatever path column (i.e. item shown in blue) you have in your Downloads view will appear in the right-click column property quick pick list. That allows you to easily add the path column after your first search of the Downloads folder and it will be remembered for future searches.
+Note: The path column will not appear (by default) when you search the Downloads folder because the Downloads folder type does not have an associated search results folder type. However, Explorer does create a Downloads Search Results view on the fly which remembers your settings for that view. Therefore (starting with WinSetView 3.2.2) whatever path column (i.e. item shown in blue) you have in your Downloads view will appear in the right-click column property quick pick list. That allows you to easily add the path column after your first search of the Downloads folder and it will be remembered for future searches.
 
 Note: The *Relevance* column heading (*Search.Rank* property) is *only* shown in search results and is therefore always blue in WinSetView, regardless of this setting.
 
@@ -692,11 +692,7 @@ Click the **⋮⋮⋮** column heading to quickly uncheck *all* selected column 
 
 This column provides checkboxes to allow you to select which column headings are available for quick-pick when you right-click in the column heading bar in Explorer Details view.
 
-The Explorer limit for the quick-pick menu is 21 items, so WinSetView will not allow you to select more than 21 items in this column. If you hit this limit, you will see this message:
-
-<img width="383" height="101" alt="image" src="https://github.com/user-attachments/assets/b98b325d-0cda-4636-9d43-1e3b8b64db54" />
-
-Close the message and adjust your selections as necessary. You can't pick more than 21.
+**Note**: Explorer will show no more than 25 column headings in the right-click menu.
 
 If you click the **⋮** column heading button, it will prompt with an option to clear all selections in the column. This will clear all selections that are NOT also selected in the *Display in Details View* column. Hold down the **Alt**, key when clicking **OK**, to completely clear both columns (except for the **Name** property).
 
