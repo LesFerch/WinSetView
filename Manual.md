@@ -14,7 +14,7 @@ Compatible with Windows 7, 8, 10, and 11.  Click [here](./System-Requirements.md
 
 Les Ferch, lesferch@gmail.com, 2021 - 2026
 
-[Version 3.2.2](./VersionHistory.md)
+[Version 3.3.0](./VersionHistory.md)
 
 ## Summary
 
@@ -303,7 +303,7 @@ When this option is checked, path and folder name column headings in Details vie
 
 Tip: Select your preferred search result path column first and then select other headings, such as Date modified and Size. That way, when you do a search, the path of all matches will be visible without having to make the window larger.
 
-Note: The path column will not appear (by default) when you search the Downloads folder because the Downloads folder type does not have an associated search results folder type. However, Explorer does create a Downloads Search Results view on the fly which remembers your settings for that view. Therefore (starting with WinSetView 3.2.2) whatever path column (i.e. item shown in blue) you have in your Downloads view will appear in the right-click column property quick pick list. That allows you to easily add the path column after your first search of the Downloads folder and it will be remembered for future searches.
+Note: The path column will not appear (by default) when you search the Downloads folder because the Downloads folder type does not have an associated search results folder type. However, Explorer does create a Downloads Search Results view on the fly which remembers your settings for that view. Therefore (starting with WinSetView 3.3.0) whatever path column (i.e. item shown in blue) you have in your Downloads view will appear in the right-click column property quick pick list. That allows you to easily add the path column after your first search of the Downloads folder and it will be remembered for future searches.
 
 Note: The *Relevance* column heading (*Search.Rank* property) is *only* shown in search results and is therefore always blue in WinSetView, regardless of this setting.
 
@@ -426,9 +426,11 @@ If this option is unchecked, this virtual folder will retain its Windows default
 
 ### Explorer Options
 
-<img width="761" height="796" alt="image" src="https://github.com/user-attachments/assets/eaf791d3-cf6e-4cfc-bd6c-8b701f0a75c6" />
+<img width="761" height="815" alt="image" src="https://github.com/user-attachments/assets/67af96f6-7a31-468e-a88d-e14ec210249e" />
 
 ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896) **Note**: All options, except those with a shield icon, can be changed by a Standard user. The items with the shield icon require Administrator rights to change. A UAC prompt will appear after clicking **Submit** and **OK** if one or more of those options are being changed.
+
+ ↻ **Note**: Items with the restart icon take effect after the next Windows restart. An Explorer restart or sign out/in is not enough for these options.
 
 Clicking the 🔍 button detects your current system settings. Otherwise, this page shows the settings that will be applied when you click **Submit**.
 
@@ -548,19 +550,19 @@ Why this option, which should be available to any user to toggle as needed, is l
 
 **Note**: If you've set a secondary sort property, name sorting will use the numeric ordering. Clear the secondary sort to allow non-numeric sorting. You can clear the secondary sort for the current folder simply by clicking the column header of another property such as Date modified. In WinSetView be sure to only set **Sort 1** to ensure you can use non-numeric sorting.
 
-#### Enable feature 18755234 (Windows 10 Search) ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896)
+#### Enable alternative search in Windows 10 ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896) ↻
 
-In late 2023, Microsoft pushed out an "update" that reverted Windows 10 back to the "classic" search of Windows 10 build 1903 and earlier. If you like the classic search, then you can leave this option alone. If you prefer the "new" search that Windows 10 had from 2019 to 2023, check this box to enable that feature.
+In late 2023, Microsoft pushed out an "update" that reverted Windows 10 back to the "classic" search of Windows 10 build 1903 and earlier.
+
+If you prefer the "new" search, that Windows 10 had from 2019 to 2023, or want the classic search with the taller search box, check this option.
 
 This option has no effect on Windows 11.
 
-
 #### Enable Classic Search in Windows 10
 
-This option is only available when feature 18755234 is enabled. Once feature 18755234 is enabled, you can use this option to toggle between the "new" search and the "classic" search. You can use this option to enable "classic" search but keep the taller address / search bar of "new" search.
+This sub-option allows you to toggle between the "new" search and the "classic" search. You can use this option to enable "classic" search but keep the taller address / search bar of "new" search.
 
 **Note**: "Classic" search includes results as you type and **Date modified:** calendar and **Size:** category pop-ups. "New" search waits for you to press **Enter** and displays a significant history dropdown list.
-
 
 #### Disable feature 40729001 (Windows 11 Explorer) ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896)
 
@@ -580,10 +582,13 @@ After:\
 **Note**: With this option enabled on Windows 10, and older Windows 11 builds, the legacy dialog "Quick Access" item will change to "Frequent folders", but will show the same items.
 
 
-### Unhide the Public Desktop folder ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896)
+#### Unhide the Public Desktop folder ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896)
 
 When checked, the hidden attribute is removed from the Public Desktop folder. Unchecking the option re-applies the hidden attribute.
 
+#### Allow ⊞E to open Explorer to a custom start path in Windows 11 ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896) ↻
+
+This option is needed when the Explorer start folder is set to a custom path using the "Other" option (see below) and you want ⊞E to open to that folder.
 
 #### Set a start folder for Explorer
 
