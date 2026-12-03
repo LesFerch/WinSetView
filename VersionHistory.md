@@ -1,3 +1,7 @@
+## 3.03.0
+
+Feature added: `Allow ⊞E to open Explorer to a custom start path in Windows 11`.
+
 ## 3.02.2
 
 Enhancement: Column heading selection limit changed from 21 to unlimited.
