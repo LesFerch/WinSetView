@@ -168,7 +168,7 @@ $CSRegExe  = Get-ShortPath($CSRegExe)
 $ViveExe   = Get-ShortPath($ViveExe)
 $CloseExpW = Get-ShortPath($CloseExpW)
 
-$C1=''; $C2=''; $C3=''; $C4=''; $C5=''
+$C1=''; $C2=''; $C3=''; $C4=''; $C5=''; $C6=''
 
 $regCheck = & $RegExe query HKU 2>$Null
 if ($regCheck -eq $Null) {
@@ -611,11 +611,27 @@ If ($ApplyOptions) {
       If ($UnhidePublicDesktop -eq 0) {$C5 = "$CmdExe /c attrib +h $folderPath"}
   }
 
+  # Enable/disable Windows 11 Explorer restricted launch (UAC)
+
+  If ($CurBld -ge 26100) {
+
+    $WinEwithOther = $iniContent['Options']['WinEwithOther']
+
+    $CurVal = & $ViveExe /query /id:63202390
+    If ($CurVal[4] -Match 'Disabled') {$CurVal = '1'} Else {$CurVal = '0'}
+
+    If ($CurVal -ne $WinEwithOther) {
+      $Action = '/disable'
+      If ($WinEwithOther -eq '0') {$Action = '/enable'}
+      $C6 = "$ViveExe $Action /id:63202390"
+    }
+  }
+
   # Execute commands that require UAC elevation
 
-  $Cmd = "$C1$C2$C3$C4$C5"
+  $Cmd = "$C1$C2$C3$C4$C5$C6"
   If ($Cmd -ne '') {
-    $Cmd = "$C1;$C2;$C3;$C4;$C5"
+    $Cmd = "$C1;$C2;$C3;$C4;$C5;$C6"
     Try {
     Start-Process -WindowStyle Hidden -FilePath "powershell.exe" -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command $Cmd" -Verb RunAs 2>$Null
     }

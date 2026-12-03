@@ -19,7 +19,7 @@ WinSetView.htm (GUI tool to select desired views)
 >
 
 <script language="JScript">
-var Version = "3.2.2";
+var Version = "3.3.0";
 var ForReading = 1;
 var ForWriting = 2;
 var Unicode = -1;
@@ -973,6 +973,7 @@ function Dict2Dom() {
   ns.checked = SetInitial("[Options]NoSuggestions", 0);
   nn.checked = SetInitial("[Options]NoNumericalSort", 0);
   ts.checked = SetInitial("[Options]Win10Search", 0);
+  wo.checked = SetInitial("[Options]WinEwithOther", 0);
   ee.checked = SetInitial("[Options]Win11Explorer", 0);
   ls.checked = SetInitial("[Options]LegacySpacing", 0);
   fr.checked = SetInitial("[Options]NoFullRowSelect", 0);
@@ -1094,6 +1095,7 @@ function Var2Ini(INIFile) {
   oFile.WriteLine("NoSuggestions=" + Number(ns.checked));
   oFile.WriteLine("NoNumericalSort=" + Number(nn.checked));
   oFile.WriteLine("Win10Search=" + Number(ts.checked));
+  oFile.WriteLine("WinEwithOther=" + Number(wo.checked));
   oFile.WriteLine("Win11Explorer=" + Number(ee.checked));
   oFile.WriteLine("LegacySpacing=" + Number(ls.checked));
   oFile.WriteLine("NoFullRowSelect=" + Number(fr.checked));
@@ -1389,6 +1391,8 @@ function DetectExpOptions() {
     try {sc.checked = !oWSH.RegRead(csregReg);} catch (e) {}
   }
   OptionTS();
+  wo.checked = false;
+  try {wo.checked = oWSH.RegRead("HKLM\\System\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\2896656014\\EnabledState") == 1;} catch (e) {}
   ld.checked = false;
   try {ld.checked = oWSH.RegRead("HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\ComDlg32\\PlacesBar\\") == "";} catch (e) {}
   if (WinVer == "7" || WinVer == "8") {
@@ -2530,6 +2534,7 @@ function OptionGenWarn() {
   .is   {width:2em}
   .noshow {display:none}
   .opt  {line-height:250%}
+  .opte {line-height:249%}
   .shield {height:1em; vertical-align:middle}
   .cbi  {margin-left:1em}
   .lx1  {background-color:white; color:black; padding:0.1em 0.3em 0.1em 0.3em}
@@ -2734,7 +2739,7 @@ function OptionGenWarn() {
       <h2># 70 #</h2>
     </div>
     </div>
-    <div class=opt id=Sec5>
+    <div class=opte id=Sec5>
       <input type=checkbox id=se Checked><label for=se># 8 #</label><br>
       <input type=checkbox id=cv Checked><label for=cv># 27 #</label><br>
       <input type=checkbox id=cb Checked><label for=cb># 85 #</label><br>
@@ -2749,7 +2754,7 @@ function OptionGenWarn() {
       <input type=checkbox id=rh><label for=rh># 81 #</label><br>
       <input type=checkbox id=rg><label for=rg># 82 #</label><br>
       <input type=checkbox id=nn><label for=nn># 53 # </label><img class=shield src='uac.png'><br>
-      <input type=checkbox id=ts onclick=OptionTS()><label for=ts># 54 # </label><img class=shield src='uac.png'><br>
+      <input type=checkbox id=ts onclick=OptionTS()><label for=ts># 54 # </label><img class=shield src='uac.png'> ↻<br>
       <div id=tss style='display:none'>
         <span class=cbi></span><input type=checkbox id=sc><label for=sc># 51 #</label><br>
       </div>
@@ -2758,6 +2763,7 @@ function OptionGenWarn() {
       </div>
       <input type=checkbox id=ld><label for=ld># 56 # </label><img class=shield src='uac.png'><br>
       <input type=checkbox id=pd><label for=pd># 76 # </label><img class=shield src='uac.png'><br>
+      <input type=checkbox id=wo><label for=wo># 87 # </label><img class=shield src='uac.png'> ↻<br>
       <input type=checkbox id=es onclick=OptionES()><label for=es># 58 #</label><br>
       <div id=esd>
         <span class=cbi></span>
