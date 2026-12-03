@@ -582,10 +582,13 @@ After:\
 **Note**: With this option enabled on Windows 10, and older Windows 11 builds, the legacy dialog "Quick Access" item will change to "Frequent folders", but will show the same items.
 
 
-### Unhide the Public Desktop folder ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896)
+#### Unhide the Public Desktop folder ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896)
 
 When checked, the hidden attribute is removed from the Public Desktop folder. Unchecking the option re-applies the hidden attribute.
 
+#### Allow ⊞E to open Explorer to a custom start path in Windows 11 ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896) ↻
+
+This option is needed when the Explorer start folder is set to a custom path using the "Other" option (see below) and you want ⊞E to open to that folder.
 
 #### Set a start folder for Explorer
 
