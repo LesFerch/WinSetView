@@ -135,7 +135,7 @@ The folder view options are applied together with the folder views on the main p
 
 Click The **Explorer Options** button.
 
-<img width="761" height="796" alt="image" src="https://github.com/user-attachments/assets/eaf791d3-cf6e-4cfc-bd6c-8b701f0a75c6" />
+<img width="761" height="812" alt="image" src="https://github.com/user-attachments/assets/ec7df1d5-f6b5-4970-bcdc-a86147f6b8f4" />
 
 You can choose to apply or exclude these options when **Submit** is clicked. Click the 🔍 button to detect your current settings. See the [manual](./Manual.md#options-menu) for full details.
 
