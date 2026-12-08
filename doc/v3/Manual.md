@@ -426,7 +426,7 @@ If this option is unchecked, this virtual folder will retain its Windows default
 
 ### Explorer Options
 
-<img width="761" height="815" alt="image" src="https://github.com/user-attachments/assets/67af96f6-7a31-468e-a88d-e14ec210249e" />
+<img width="761" height="812" alt="image" src="https://github.com/user-attachments/assets/ec7df1d5-f6b5-4970-bcdc-a86147f6b8f4" />
 
 ![image](https://github.com/LesFerch/WinSetView/assets/79026235/31d5617f-6617-4e14-9b8e-0efb2c2b9896) **Note**: All options, except those with a shield icon, can be changed by a Standard user. The items with the shield icon require Administrator rights to change. A UAC prompt will appear after clicking **Submit** and **OK** if one or more of those options are being changed.
 
